@@ -34,8 +34,8 @@ concurrency:
 
 env:
   FLOWCOV_VERSION: 0.11.0 # x-release-please-version
-  # Testing the preview build of mcarvin8/sf-flow-coverage#78 (coverage diagrams) before release.
-  FLOWCOV_PACKAGE: https://pkg.pr.new/sf-flow-coverage@0fb8eab
+  # Testing the preview build of mcarvin8/sf-flow-coverage#83 (coverage diagram path ends and trigger) before release.
+  FLOWCOV_PACKAGE: https://pkg.pr.new/sf-flow-coverage@509a5bf
   SF_DISABLE_TELEMETRY: true
 
 jobs:
