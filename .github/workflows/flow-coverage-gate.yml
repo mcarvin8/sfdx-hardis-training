@@ -30,6 +30,8 @@ concurrency:
 
 env:
   FLOWCOV_VERSION: 0.11.0 # x-release-please-version
+  # Testing the preview build of mcarvin8/sf-flow-coverage#78 (coverage diagrams) before release.
+  FLOWCOV_PACKAGE: https://pkg.pr.new/sf-flow-coverage@0fb8eab
   SF_DISABLE_TELEMETRY: true
 
 jobs:
@@ -53,7 +55,7 @@ jobs:
         run: |
           npm install --global @salesforce/cli
           # The plugin isn't signed, so `sf plugins install` asks for confirmation.
-          echo 'y' | sf plugins install "sf-flow-coverage@${FLOWCOV_VERSION}"
+          echo 'y' | sf plugins install "${FLOWCOV_PACKAGE:-sf-flow-coverage@${FLOWCOV_VERSION}}"
 
       - name: Log in to the CI org (integration scratch org)
         env:
@@ -84,4 +86,4 @@ jobs:
         run: >-
           sf flowcov gate --target-org ci-sandbox
           --from "origin/${{ github.base_ref }}" --to HEAD
-          --output-format markdown >> "$GITHUB_STEP_SUMMARY"
+          --output-format markdown --diagram all >> "$GITHUB_STEP_SUMMARY"
