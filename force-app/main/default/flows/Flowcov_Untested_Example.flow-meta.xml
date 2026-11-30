@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>64.0</apiVersion>
+    <assignments>
+        <name>Set_Greeting</name>
+        <label>Set Greeting</label>
+        <locationX>176</locationX>
+        <locationY>134</locationY>
+        <assignmentItems>
+            <assignToReference>greeting</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <stringValue>Hello</stringValue>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <description>Test fixture for the sf-flow-coverage gate example: an active autolaunched Flow that no Apex test runs, so the gate should fail it.</description>
+    <environments>Default</environments>
+    <interviewLabel>Flowcov Untested Example {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Flowcov Untested Example</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Set_Greeting</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>greeting</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>true</isOutput>
+    </variables>
+</Flow>
