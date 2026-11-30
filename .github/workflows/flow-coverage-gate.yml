@@ -86,4 +86,4 @@ jobs:
         run: >-
           sf flowcov gate --target-org ci-sandbox
           --from "origin/${{ github.base_ref }}" --to HEAD
-          --output-format markdown --diagram all >> "$GITHUB_STEP_SUMMARY"
+          --output-format markdown >> "$GITHUB_STEP_SUMMARY"
